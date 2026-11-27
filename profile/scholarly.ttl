@@ -7,7 +7,7 @@
 @prefix prof:    <http://www.w3.org/ns/dx/prof/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-# Scholarly: the OpenFacility aspect profile of scholarly publishing (articles, journals, books, conferences, the open
+# Scholarly: the OpenFacility profile of scholarly publishing (articles, journals, books, conferences, the open
 # bibliographic sources and the journal and citation metrics), for any domain whose facilities publish scholarly
 # works. Read the OpenFacility core (openfacility-core.ttl) first: the core says how a publication works (one node per work, library
 # nodes, publications catalogues); this file says what a scholarly work is. It names no facility.
@@ -26,10 +26,10 @@
   dcterms:type openfacility:Profile ;
   prof:isProfileOf <https://w3id.org/fifi/profile> ;
   owl:imports <https://w3id.org/fifi/profile> ;
-  rdfs:label "Scholarly, OpenFacility aspect profile for scholarly publishing" ;
+  rdfs:label "Scholarly, OpenFacility profile for scholarly publishing" ;
   owl:versionInfo "0.1" ;
   rdfs:comment """What a scholarly publication is in an OpenFacility graph. Read the OpenFacility core rules first, then this, then the
-domain profiles and the facility layer.
+other profiles and the facility layer.
 
 Rules in Scholarly: the schol:rule-* nodes below (openfacility:refines the OpenFacility rule of the same number), cited "rule N in
 Scholarly".""" .

@@ -1,6 +1,6 @@
 # Rules for agents
 
-This project is the scholarly aspect profile of OpenFacility: what a scholarly publication is (types, work IRIs, journals, books, conferences, bibliographic sources, metrics), its shapes, mapping, queries, skill layer. It is one of the OpenFacility projects, checked out side by side in one workspace folder (openfacility-core, openfacility-core-alignment, openfacility-core-data-places, openfacility-core-data-organizations, the skill and tool projects, and the domain and facility projects); commands below run from this project's root, with the siblings next to it.
+This project is the scholarly profile of OpenFacility: what a scholarly publication is (types, work IRIs, journals, books, conferences, bibliographic sources, metrics), its shapes, mapping, queries, skill layer. It is one of the OpenFacility projects, checked out side by side in one workspace folder (openfacility-core, openfacility-core-alignment, openfacility-core-data-places, openfacility-core-data-organizations, the skill and tool projects, and the profile and facility projects); commands below run from this project's root, with the siblings next to it.
 
 The rules of the model are in [patterns.md](https://github.com/openfacility/openfacility-core/blob/HEAD/mapping/patterns.md) (openfacility-core). Read that file before you write or change any JSON-LD, mapping doc or generator script. The rules below are the ones most often broken.
 
@@ -27,6 +27,6 @@ The rules of the model are in [patterns.md](https://github.com/openfacility/open
 
 ## Layers
 
-* The OpenFacility core projects (openfacility-core, openfacility-core-alignment, the skill core, the shared data projects) name no scientific domain and no facility, and never link to a domain or facility project. A domain names no facility. Check with `check_layout.py` (usage in openfacility-core `scripts/README.md`).
+* The OpenFacility core projects (openfacility-core, openfacility-core-alignment, the skill core, the shared data projects) name no scientific domain and no facility, and never link to a profile or facility project. A profile names no facility. Check with `check_layout.py` (usage in openfacility-core `scripts/README.md`).
 * Each project has one responsibility: change a file in the project that owns it, never a copy of it in another.
 * **Rules are cited by number, and checked.** A query rule is an `openfacility:Rule` node (openfacility-core `profile/openfacility-core.ttl`); a profile or facility completes OpenFacility rule N with a node of its own (`openfacility:refines`, same `skos:notation`). Cite "rule N", "rule N in <profile>" or "rule N at <facility>"; cite a sub-rule of a mapping section as §N.M (§2.4), never "rule 4". Never renumber a rule: a new rule takes the next number, a retired one stays with `owl:deprecated true`. Check with `check_rules.py` (usage in openfacility-core `scripts/README.md`).

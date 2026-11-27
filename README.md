@@ -1,4 +1,4 @@
-# Scholarly: the OpenFacility aspect profile for scholarly publishing
+# Scholarly: the OpenFacility profile for scholarly publishing
 
 What a publication is when it is scholarly, for any domain whose facilities publish articles: the types (`ScholarlyArticle`, `Chapter`), the work IRIs (DOI, else OpenAlex, OpenAIRE, Semantic Scholar), the containers (`Periodical`, `Book`), conferences (`PublicationEvent`, `EventSeries`), publishers (Crossref members), the open bibliographic sources (OpenAlex enriched by Crossref) and the metrics (Journal Impact Factor, citation counts). The [OpenFacility core](https://github.com/openfacility/openfacility-core/blob/HEAD/README.md) only states the pattern of a publication (one work node, one library node per record of the facility's publications catalogue) for any `schema:CreativeWork`; a facility whose works are reports, theses or software follows the core without this profile.
 
