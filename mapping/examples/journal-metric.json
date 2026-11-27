@@ -1,0 +1,37 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DataCatalog",
+      "@id": "https://example.org/metrics/JOURNALS-CATALOG",
+      "additionalType": [
+        {"@id": "http://www.wikidata.org/entity/Q17004438"}
+      ],
+      "name": "Journal metrics",
+      "license": "https://example.org/licence",
+      "publisher": [
+        {"@type": "Organization", "@id": "https://ror.org/04fce1c40", "name": "Clarivate"}
+      ]
+    },
+    {
+      "@id": "https://example.org/metrics/JOURNAL-0000-0000",
+      "sameAs": {"@id": "https://portal.issn.org/resource/ISSN-L/0000-0000"}
+    },
+    {
+      "@id": "https://example.org/metrics/JOURNAL-0000-0000/record",
+      "@type": "Dataset",
+      "includedInDataCatalog": {"@id": "https://example.org/metrics/JOURNALS-CATALOG"},
+      "dateModified": "2025-07-01",
+      "mainEntity": {"@id": "https://example.org/metrics/JOURNAL-0000-0000"}
+    },
+    {
+      "@id": "https://example.org/metrics/JOURNAL-0000-0000#jif-2024",
+      "@type": "Observation",
+      "name": "Journal Impact Factor",
+      "value": 4.2,
+      "observationPeriod": "2024",
+      "observationDate": "2025-07-01",
+      "observationAbout": {"@id": "https://example.org/metrics/JOURNAL-0000-0000"}
+    }
+  ]
+}

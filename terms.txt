@@ -1,0 +1,22 @@
+# Words of scholarly publishing that the OpenFacility core must not use (check_layout.py), one regular expression per line,
+# matched case-insensitively. Lines starting with # are comments. The core says "publication" and "work" for any
+# schema:CreativeWork; DOI, citation (a work -> dataset link) and PubMed-like identifiers stay generic.
+\bScholarlyArticle\b
+\bChapter\b
+\bPeriodicals?\b
+\bjournals?\b
+\bISSN(-L)?\b
+\bISBN\b
+\bOpenAlex\b
+\bOpenAIRE\b
+\bSemantic ?Scholar\b
+\bCrossref\b(?! Funder)
+\bImpact Factor\b
+\bJIF\b
+\bOpenCitations\b
+\bClarivate\b
+\bPublicationEvent\b
+\bEventSeries\b
+\bconferences?\b
+\bWOS-(CATALOG|JOURNAL)\b
+\bOC-(CATALOG|WORK)\b

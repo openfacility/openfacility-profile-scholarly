@@ -1,0 +1,71 @@
+{
+  "@context": {
+    "@vocab": "http://schema.org/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "sqt": "https://w3id.org/sparql-tables#",
+    "sqt:openapi": {
+      "@type": "@json"
+    }
+  },
+  "@id": "https://w3id.org/fifi/query/journals",
+  "@type": [
+    "SoftwareSourceCode",
+    "sh:SPARQLExecutable",
+    "sh:SPARQLSelectExecutable"
+  ],
+  "identifier": "journals",
+  "name": "Journals",
+  "description": "One row per journal or book that publications are part of (schema:isPartOf), with its name, ISSN and number of publications. Its key column has the values of the parameter of the same name of publications-table-all, for the options of a dashboard filter.",
+  "keywords": [
+    "journals",
+    "publications",
+    "filter"
+  ],
+  "programmingLanguage": "SPARQL",
+  "encodingFormat": "application/sparql-query",
+  "sh:select": "PREFIX schema: <http://schema.org/>\nSELECT ?journal (SAMPLE(?n) AS ?name) (SAMPLE(?i) AS ?issn) ?publication_count\nWHERE {\n  { SELECT ?journal (COUNT(DISTINCT ?pub) AS ?publication_count) WHERE {\n      VALUES ?t { schema:ScholarlyArticle schema:Book } ?pub a ?t .\n      ?pub schema:isPartOf ?journal .\n  } GROUP BY ?journal }\n  OPTIONAL { ?journal schema:name ?n }\n  OPTIONAL { ?journal schema:issn ?i }\n}\nGROUP BY ?journal ?publication_count\nORDER BY DESC(?publication_count) ?journal\n",
+  "sqt:openapi": {
+    "operationId": "journals",
+    "summary": "Journals",
+    "description": "One row per journal or book that publications are part of (schema:isPartOf), with its name, ISSN and number of publications. Its key column has the values of the parameter of the same name of publications-table-all, for the options of a dashboard filter.",
+    "tags": [
+      "journals",
+      "publications",
+      "filter"
+    ],
+    "responses": {
+      "200": {
+        "description": "One row per journal.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "journal": {
+                    "type": "string",
+                    "format": "uri",
+                    "x-sqt-label": "name",
+                    "description": "@id of the Periodical or Book"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "issn": {
+                    "type": "string"
+                  },
+                  "publication_count": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "publications (ScholarlyArticle or Book)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

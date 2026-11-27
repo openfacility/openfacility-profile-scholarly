@@ -1,0 +1,237 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema:  <http://schema.org/> .
+@prefix openfacility:    <https://w3id.org/fifi/profile#> .
+@prefix schol:   <https://w3id.org/fifi/profile/scholarly#> .
+@prefix prof:    <http://www.w3.org/ns/dx/prof/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Scholarly: the OpenFacility aspect profile of scholarly publishing (articles, journals, books, conferences, the open
+# bibliographic sources and the journal and citation metrics), for any domain whose facilities publish scholarly
+# works. Read the OpenFacility core (openfacility-core.ttl) first: the core says how a publication works (one node per work, library
+# nodes, publications catalogues); this file says what a scholarly work is. It names no facility.
+# Rules are schol:rule-* nodes (an openfacility:Rule that openfacility:refines the OpenFacility rule of the same skos:notation), cited
+# "rule N in Scholarly".
+# It declares the schema.org terms the core does not use (classes and properties of scholarly works) and annotates
+# the core terms on schol: nodes (openfacility:profileOf the OpenFacility term, openfacility:profile this profile).
+
+#################################################################
+# Ontology
+#################################################################
+
+<https://w3id.org/fifi/profile/scholarly>
+  a owl:Ontology , prof:Profile ;
+  skos:altLabel "Scholarly" ;
+  dcterms:type openfacility:Profile ;
+  prof:isProfileOf <https://w3id.org/fifi/profile> ;
+  owl:imports <https://w3id.org/fifi/profile> ;
+  rdfs:label "Scholarly, OpenFacility aspect profile for scholarly publishing" ;
+  owl:versionInfo "0.1" ;
+  rdfs:comment """What a scholarly publication is in an OpenFacility graph. Read the OpenFacility core rules first, then this, then the
+domain profiles and the facility layer.
+
+Rules in Scholarly: the schol:rule-* nodes below (openfacility:refines the OpenFacility rule of the same number), cited "rule N in
+Scholarly".""" .
+
+#################################################################
+# Rules in Scholarly (skos:notation: the rule number, never reused or changed)
+#################################################################
+
+schol:rule-person-roles
+  a openfacility:Rule ;
+  openfacility:refines openfacility:rule-person-roles ;
+  skos:notation "3" ;
+  rdfs:label "Authors of a scholarly work" ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  rdfs:comment """Authors of a work: ?pub schema:creator/schema:creator ?person, in schema:numberedPosition order (the role of each
+author). Author IRIs are OpenAlex author IRIs https://openalex.org/authors/A<id>, or blank nodes (names only).""" .
+
+schol:rule-persons-orcid
+  a openfacility:Rule ;
+  openfacility:refines openfacility:rule-persons-orcid ;
+  skos:notation "4" ;
+  rdfs:label "Authors are OpenAlex persons" ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  rdfs:comment """Persons: publication authors are OpenAlex authors, not the user office users: join them by ORCID (OpenFacility rule 4).""" .
+
+schol:rule-publications
+  a openfacility:Rule ;
+  openfacility:refines openfacility:rule-publications ;
+  skos:notation "7" ;
+  rdfs:label "Scholarly works and bibliographic catalogues" ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  rdfs:comment """A scholarly publication is ?pub a schema:ScholarlyArticle (every one; a book chapter is also a schema:Chapter),
+@id an IRI minted by the facility that publishes the work, schema:sameAs the identifiers it carries (its
+DOI https://doi.org/<doi>, its OpenAlex, OpenAIRE and Semantic Scholar IRIs): title, abstract, date, pages, container
+(schema:isPartOf a schema:Periodical, the journal, or a schema:Book), conference (schema:publication a
+schema:PublicationEvent), publisher, authors and affiliations, identifiers (PubMed, PMC, HAL, WoS, ...). Filter on
+?pub a schema:ScholarlyArticle when the question is about articles; "the facility's publications" stay the
+works of the library nodes of its publications catalogue (OpenFacility rules 7 and 14). Journal name: ?pub schema:isPartOf/schema:name ?journal.
+The works come from the open bibliographic catalogues of the store: OpenAlex, OpenAIRE and Semantic Scholar are facilities
+of their own, sources of this profile, each with a works catalogue (OPENALEX-WORKS-CATALOG,
+OPENAIRE-WORKS-CATALOG, SEMANTICSCHOLAR-WORKS-CATALOG in their namespaces); each of their works has a catalogue-local node
+in that catalogue, schema:sameAs the work's own PID and its DOI, and its record (OpenFacility rule 15). The facility that
+publishes the work fills its fields from one of these catalogues; Crossref only enriches the OpenAlex work (journal name,
+publisher, given and family names).
+A library node (OpenFacility rule 14) is schema:sameAs the DOI of its work, else another identifier of the work: join it to the work
+by that identifier, ?lib schema:sameAs ?id . ?pub schema:sameAs ?id .""" .
+
+schol:rule-organizations
+  a openfacility:Rule ;
+  openfacility:refines openfacility:rule-organizations ;
+  skos:notation "13" ;
+  rdfs:label "Publishers are Crossref members" ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  rdfs:comment """Publishers of works are Crossref member IRIs https://api.crossref.org/members/<id>, or a skolem IRI when Crossref
+gives no id: not ROR organizations.""" .
+
+schol:rule-facilities
+  a openfacility:Rule ;
+  openfacility:refines openfacility:rule-facilities ;
+  skos:notation "14" ;
+  rdfs:label "Journals and store-wide metrics" ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  rdfs:comment """Journals (ISSN-L IRIs) are the same for every facility's works, so two facilities' works share them. The metrics
+have store-wide IRIs: each metric provider is a catalogue (schema:additionalType
+<http://www.wikidata.org/entity/Q17004438>), each item it measures a catalogue-local node schema:sameAs the item,
+with its record (OpenFacility rule 15), and the Observations are about that node (IRI <node>#<key>):
+  journal metrics  nodes schema:sameAs the journal, Observations <node>#jif-<year>,
+                   schema:name "Journal Impact Factor":
+                   ?pub schema:isPartOf ?j . ?m schema:observationAbout/schema:sameAs ?j .
+  citation counts  nodes schema:sameAs the work DOI (a publication or a dataset),
+                   Observations <node>#citations-<year>, schema:name "Citation count":
+                   ?pub schema:sameAs ?sharedId . ?m schema:observationAbout/schema:sameAs ?sharedId ; schema:observationPeriod ?y ; schema:value ?n .
+                   (an article is the work, sameAs the DOI: two hops; a dataset is the DOI itself: one hop)
+                   Total = SUM(?n).""" .
+
+#################################################################
+# Classes of scholarly works
+#################################################################
+
+schema:ScholarlyArticle
+  a owl:Class ;
+  rdfs:label "Scholarly publication" ;
+  rdfs:comment "A scholarly publication, the work itself, one node per work (OpenFacility rule 7). Every scholarly publication has this type: filter on it. IRI: minted by the facility that publishes the work, schema:sameAs its DOI, OpenAlex, OpenAIRE and Semantic Scholar identifiers. Each facility's library statements (projects, datasets, the record id) are on its library nodes: ?lib schema:sameAs ?id ; schema:funding ?project . ?pub schema:sameAs ?id. Its instruments are derived on the work by the facility loader: ?pub schema:about <official IRI | group>." ;
+  openfacility:iriPattern "^https?://" .
+
+schema:Chapter
+  a owl:Class ;
+  rdfs:label "Book chapter" ;
+  rdfs:comment "Extra type of a publication that is a book chapter (the node is also a ScholarlyArticle): the one node with two schema.org types." .
+
+schema:Periodical
+  a owl:Class ;
+  rdfs:label "Journal" ;
+  rdfs:comment "Journal of a publication (schema:isPartOf). name, issn. Metrics (Journal Impact Factor) are schema:Observation nodes about the provider's node of the journal: ?m schema:observationAbout/schema:sameAs ?journal . (Citation counts are about the article, not the journal.)" ;
+  openfacility:iriPattern "^https://portal\\.issn\\.org/resource/ISSN-L/" .
+
+schema:Book
+  a owl:Class ;
+  rdfs:label "Book or proceedings" ;
+  rdfs:comment "Container of a chapter or conference paper (schema:isPartOf). name, isbn." .
+
+schema:PublicationEvent
+  a owl:Class ;
+  rdfs:label "Conference" ;
+  rdfs:comment "Conference of a conference paper (schema:publication). name, startDate, endDate, location (a Place, its venue), superEvent (its series)." .
+
+schema:EventSeries
+  a owl:Class ;
+  rdfs:label "Conference series" ;
+  rdfs:comment "Series of a conference (schema:superEvent of the PublicationEvent). @id the ISSN portal IRI https://portal.issn.org/resource/ISSN/<issn>, name." .
+
+#################################################################
+# Properties of scholarly works
+#################################################################
+
+schema:isPartOf
+  a owl:ObjectProperty ;
+  rdfs:label "journal / book" ;
+  schema:domainIncludes schema:ScholarlyArticle ;
+  schema:rangeIncludes schema:Periodical , schema:Book .
+
+schema:publication
+  a owl:ObjectProperty ;
+  rdfs:label "conference" ;
+  schema:domainIncludes schema:ScholarlyArticle ;
+  schema:rangeIncludes schema:PublicationEvent .
+
+schema:superEvent
+  a owl:ObjectProperty ;
+  rdfs:label "conference series" ;
+  schema:domainIncludes schema:PublicationEvent ;
+  schema:rangeIncludes schema:EventSeries ;
+  rdfs:comment "A conference's series: ?pub schema:publication/schema:superEvent ?series. Not schema:isPartOf, which a PublicationEvent does not have." .
+
+schema:issn                a owl:DatatypeProperty ; rdfs:comment "ISSN of a journal (Periodical) or of a conference series." .
+schema:isbn                a owl:DatatypeProperty ; rdfs:comment "ISBN of a book." .
+schema:pageStart           a owl:DatatypeProperty ; rdfs:comment "First page, plain string (OpenAlex biblio.first_page)." .
+schema:pageEnd             a owl:DatatypeProperty ; rdfs:comment "Last page, plain string (OpenAlex biblio.last_page)." .
+
+#################################################################
+# Scholarly wording of OpenFacility terms
+#################################################################
+
+schol:Publication
+  openfacility:profileOf schema:CreativeWork ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  rdfs:label "Scholarly publication" ;
+  skos:scopeNote "A scholarly publication is a schema:ScholarlyArticle (plus schema:Chapter for a book chapter); a whole book in a publications catalogue is a schema:Book (rule 7 in Scholarly)." .
+
+schol:Publisher
+  openfacility:profileOf schema:publisher ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  skos:scopeNote "On a scholarly work: the Crossref member IRI https://api.crossref.org/members/<id> (rule 13 in Scholarly). On a metric provider's catalogue: Clarivate https://ror.org/04fce1c40 (journal metrics), OpenCitations https://ror.org/00wb4mk85 (citation counts)." .
+
+schol:Metric
+  openfacility:profileOf schema:Observation ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  rdfs:label "Journal metric, citation count" ;
+  skos:scopeNote """Two metrics, told apart by schema:name:
+    - 'Journal Impact Factor': one node per journal and edition year,
+      IRI <node>#jif-<year>, about the provider's node of the journal, schema:sameAs the journal
+      (same ISSN-L IRI as ?pub schema:isPartOf). schema:value number (xsd:double),
+      schema:observationPeriod edition year, schema:observationDate release date (optional).
+    - 'Citation count': one node per work and citation year,
+      IRI <node>#citations-<year>, about the provider's node of the work, schema:sameAs the
+      publication or dataset DOI (?m schema:observationAbout/schema:sameAs ?work). schema:value integer = citations received in the year
+      schema:observationPeriod; schema:observationDate harvest date. Total citations = SUM(?n) per work; years without citations are absent.""" .
+
+schol:MetricSubject
+  openfacility:profileOf schema:observationAbout ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  skos:scopeNote "The provider's catalogue-local node of the measured item, schema:sameAs the journal (Journal Impact Factor) or the publication or dataset DOI (Citation count): ?m schema:observationAbout/schema:sameAs ?item ." .
+
+schol:MetricCatalogue
+  openfacility:profileOf schema:DataCatalog ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  rdfs:label "Journal metric provider, citation count provider" ;
+  skos:scopeNote "Catalogues of the metric providers, schema:additionalType <http://www.wikidata.org/entity/Q17004438>: journal metrics and citation counts. The catalogue and its items are minted by the providing facility. Each item is an untyped node schema:sameAs the measured journal or work, with its record (OpenFacility rule 15)." .
+
+schol:Author
+  openfacility:profileOf schema:creator ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  skos:scopeNote "Authors of a scholarly work: OpenAlex author IRIs https://openalex.org/authors/A<id>, or blank nodes with names only; given and family names from Crossref when the author is aligned." ;
+  openfacility:iriPattern "^https://openalex\\.org/authors/A" .
+
+schol:WorkIdentifier
+  openfacility:profileOf schema:identifier ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  skos:scopeNote "On a scholarly work: PubMed ('pubmed:'), PMC ('pmc:'), HAL ('hal:'), Web of Science ('WOS:'), ISTEX, PANIST, ADS ids, PropertyValue blank nodes. The DOI, OpenAlex, OpenAIRE and Semantic Scholar identifiers are schema:sameAs of the work." .
+
+schol:Venue
+  openfacility:profileOf schema:location ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  skos:scopeNote "On a conference (PublicationEvent): its venue, a Place blank node with name, address text and containedInPlace its GeoNames City." .
+
+schol:Name
+  openfacility:profileOf schema:name ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  skos:scopeNote "On a scholarly work: the OpenAlex title, never the library's (same value in schema:headline)." .
+
+schol:BibliographicCatalogue
+  openfacility:profileOf schema:DataCatalog ;
+  openfacility:profile <https://w3id.org/fifi/profile/scholarly> ;
+  skos:scopeNote "The works catalogues of the bibliographic facilities that are sources of this profile: OPENALEX-WORKS-CATALOG (the source of the base records, enriched by Crossref), OPENAIRE-WORKS-CATALOG, SEMANTICSCHOLAR-WORKS-CATALOG. Each is published by its own facility, in its own namespace." ;
+  openfacility:iriPattern "/(OPENALEX|OPENAIRE|SEMANTICSCHOLAR)-WORKS-CATALOG$" .

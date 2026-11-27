@@ -1,0 +1,21 @@
+name: ci
+
+# The aspect's checks: its examples follow schema.org and the shapes (OpenFacility core + this profile), its shapes and
+# profile parse, and openfacility-core names none of its words (terms.txt). That the profile names no facility is checked by each
+# facility (it needs the facility.json).
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    uses: openfacility/openfacility-core/.github/workflows/openfacility-siblings.yml@master
+    with:
+      needs: openfacility-core-data-places openfacility-core-data-organizations
+      run: |
+        python -c "import glob, rdflib; [rdflib.Graph().parse(f) for f in glob.glob('shacl/*.ttl') + glob.glob('profile/*.ttl')]"
+        python -m unittest discover -s tests
+        python ../openfacility-core/scripts/validate/validate_schemaorg.py --profile . mapping/examples library-input/examples
+        python ../openfacility-core/scripts/build/build_nquads.py --source scholarly-examples --input mapping/examples library-input/examples ../openfacility-core/mapping/examples/publication-facility.json --shacl ../openfacility-core/shacl shacl --shacl-context ../openfacility-core-data-places/data/administrative-areas ../openfacility-core-data-places/data/cities ../openfacility-core-data-organizations/data --out /tmp/scholarly-examples.nq.gz
+        python ../openfacility-core/scripts/validate/check_layout.py --openfacility ../openfacility-core --profile .

@@ -1,0 +1,91 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DataCatalog",
+      "@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-CATALOG",
+      "additionalType": [
+        {"@id": "http://www.wikidata.org/entity/Q55915575"}
+      ],
+      "name": "Example Facility library publications",
+      "description": "The publication records of the facility library, served by the library as JSON-LD (library-input way A): one library node per record, schema:sameAs its work, in the catalogue through its record. Its record ids are the identifiers of the library nodes (propertyID this catalogue).",
+      "publisher": [
+        {"@type": "Organization", "@id": "https://ror.org/000000000", "name": "Example Facility"}
+      ]
+    },
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1001",
+      "sameAs": {"@id": "https://doi.org/10.0000/example-article-0001"},
+      "identifier": {"@type": "PropertyValue", "propertyID": "https://w3id.org/example/EXAMPLE-LIB-PUB-CATALOG", "value": "1001"},
+      "about": [
+        {"@id": "https://w3id.org/example/EXAMPLE-LIB-INSTR-XX01"}
+      ],
+      "funding": [
+        {"@type": "Grant", "@id": "https://w3id.org/example/EXAMPLE-GRANT-XX-0001", "identifier": "XX-0001", "funder": {"@id": "https://ror.org/000000000"}}
+      ],
+      "citation": [
+        {"@id": "https://doi.org/10.0000/example-dataset-0001"}
+      ]
+    },
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1002",
+      "sameAs": {"@id": "https://doi.org/10.0000/example-article-0001"},
+      "identifier": {"@type": "PropertyValue", "propertyID": "https://w3id.org/example/EXAMPLE-LIB-PUB-CATALOG", "value": "1002"},
+      "about": [
+        {"@id": "https://w3id.org/example/EXAMPLE-LIB-INSTR-XX02"}
+      ]
+    },
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1003",
+      "sameAs": {"@id": "https://openalex.org/W4385721234"},
+      "identifier": {"@type": "PropertyValue", "propertyID": "https://w3id.org/example/EXAMPLE-LIB-PUB-CATALOG", "value": "1003"},
+      "about": [
+        {"@id": "https://w3id.org/example/EXAMPLE-LIB-INSTR-XX03"}
+      ]
+    },
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1004",
+      "sameAs": {"@id": "https://www.semanticscholar.org/paper/0f40b1f08821e22e859c6050916cec3667778613"},
+      "identifier": {"@type": "PropertyValue", "propertyID": "https://w3id.org/example/EXAMPLE-LIB-PUB-CATALOG", "value": "1004"},
+      "about": [
+        {"@id": "https://w3id.org/example/EXAMPLE-LIB-INSTR-XX04"}
+      ]
+    },
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1001/record",
+      "@type": "Dataset",
+      "includedInDataCatalog": {"@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-CATALOG"},
+      "dateModified": "2026-09-30",
+      "mainEntity": {"@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1001"}
+    },
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1002/record",
+      "@type": "Dataset",
+      "includedInDataCatalog": {"@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-CATALOG"},
+      "dateModified": "2026-09-12",
+      "mainEntity": {"@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1002"}
+    },
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1003/record",
+      "@type": "Dataset",
+      "includedInDataCatalog": {"@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-CATALOG"},
+      "dateModified": "2026-09-12",
+      "mainEntity": {"@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1003"}
+    },
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1004/record",
+      "@type": "Dataset",
+      "includedInDataCatalog": {"@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-CATALOG"},
+      "dateModified": "2026-09-12",
+      "mainEntity": {"@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1004"}
+    },
+    {
+      "@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1006/record",
+      "@type": "Dataset",
+      "includedInDataCatalog": {"@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-CATALOG"},
+      "dateModified": "2026-10-01",
+      "mainEntity": {"@id": "https://w3id.org/example/EXAMPLE-LIB-PUB-1006"},
+      "creativeWorkStatus": "Deleted"
+    }
+  ]
+}

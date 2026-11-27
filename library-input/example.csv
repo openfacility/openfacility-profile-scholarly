@@ -1,0 +1,7 @@
+"library_id";"doi";"openalex_id";"openaire_id";"semantic_scholar_id";"library_instrument_id";"project_id";"dataset_id";"modified";"status";"status_note"
+"1001";"10.0000/example-article-0001";"";"";"";"xx01";"XX-0001";"10.0000/example-dataset-0001";"2026-09-30";"valid";""
+"1002";"https://doi.org/10.0000/example-article-0001";"";"";"";"xx02";"";"";"";"";""
+"1003";"";"W4385721234";"";"";"xx03";"";"";"";"";""
+"1004";"";"";"";"0f40b1f08821e22e859c6050916cec3667778613";"xx04";"";"";"";"";""
+"1005";"";"";"";"";"";"";"";"";"";""
+"1006";"10.0000/example-article-0002";"";"";"";"";"";"";"2026-10-01";"invalid";"not a facility publication"

@@ -1,0 +1,39 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix schema:  <http://schema.org/> .
+@prefix scholsh: <https://w3id.org/fifi/profile/scholarly/shapes#> .
+
+# Scholarly aspect, on top of openfacility-core shacl/metric.ttl. A metric provider is a catalogue (Q17004438) whose
+# catalogue-local node of each measured item has its record: journal metrics (Journal Impact Factor; the node is
+# schema:sameAs the ISSN-L portal IRI) and citation counts (the node is schema:sameAs the DOI).
+# See mapping/journal-metric.md and mapping/citation-metric.md.
+
+scholsh:MetricShape
+  a sh:NodeShape ;
+  sh:targetSubjectsOf schema:observationPeriod ;  # the Observations that have a year (those without: openfacilitysh:ObservationShape)
+  sh:name "Scholarly metric" ;
+  sh:description """Metric value (openfacilitysh:MetricShape), one Observation per item, metric and year, about the provider's
+    catalogue-local node of the item.
+    Journal metric (e.g. 'Journal Impact Factor'): about the provider's node of the journal, schema:sameAs the journal
+    (the same ISSN-L IRI as the schema:isPartOf of publications), schema:observationPeriod the edition year:
+      ?pub schema:isPartOf ?j . ?m schema:observationAbout/schema:sameAs ?j ; schema:name "Journal Impact Factor" ;
+      schema:observationPeriod "2024" ; schema:value ?v .
+    Citation count ('Citation count'): about the provider's node of the work, schema:sameAs the work DOI (publication
+    or dataset), citations received in the year schema:observationPeriod:
+      ?m schema:observationAbout/schema:sameAs ?work ; schema:name "Citation count" ; schema:observationPeriod ?y ;
+         schema:value ?n .
+    Total = SUM(?n) per work.""" ;
+  sh:property [
+    sh:path schema:observationAbout ;
+    sh:nodeKind sh:IRI ;
+    sh:description """What the metric is about: the provider's catalogue-local node of the journal or of the work, an IRI
+      of the providing facility.""" ;
+    sh:message "A scholarly metric is about the provider's catalogue-local node of the measured item (an IRI)." ;
+  ] ;
+  sh:property [
+    sh:path ( schema:observationAbout schema:sameAs ) ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^(https://portal\\.issn\\.org/resource/ISSN-L/|https://doi\\.org/10\\.)" ;
+    sh:description """The measured item, through the node's schema:sameAs: the journal (ISSN-L portal IRI, journal
+      metrics) or the work DOI (publication or dataset, citation counts). Only the @id is given: the item is described
+      in its own source.""" ;
+  ] .

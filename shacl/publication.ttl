@@ -1,0 +1,89 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix schema:  <http://schema.org/> .
+@prefix openfacilitysh:  <https://w3id.org/fifi/shapes#> .
+@prefix scholsh: <https://w3id.org/fifi/profile/scholarly/shapes#> .
+
+# Scholarly aspect, on top of openfacility-core shacl/publication.ttl. A scholarly work is a schema:ScholarlyArticle (book
+# chapters also schema:Chapter), @id an IRI minted by the facility that publishes it, schema:sameAs its DOI, OpenAlex,
+# OpenAIRE and Semantic Scholar identifiers. Its journal (Periodical), book and conference. The facility layer sends its
+# library nodes to scholsh:LibraryNodeShape, next to openfacilitysh:LibraryStatementShape.
+
+scholsh:ScholarlyArticleShape
+  a sh:NodeShape ;
+  sh:targetClass schema:ScholarlyArticle ;
+  sh:node openfacilitysh:PublicationShape ;
+  sh:name "Scholarly publication" ;
+  sh:description """Scholarly publication, the work itself (openfacilitysh:PublicationShape): title, date, journal, authors,
+    affiliations, identifiers. Always typed schema:ScholarlyArticle (filter on it); book chapters are also typed
+    schema:Chapter. @id is an IRI minted by the facility that publishes the work, schema:sameAs the identifiers the work
+    carries (DOI, OpenAlex, OpenAIRE, Semantic Scholar). The same node for every facility; the facility's works are the works of the library nodes of
+    its publications catalogue (OpenFacility rule 14):
+      ?cat schema:publisher <facility ROR> ; schema:additionalType <http://www.wikidata.org/entity/Q55915575> .
+      ?rec schema:includedInDataCatalog ?cat ; schema:mainEntity ?lib . ?lib schema:sameAs ?id . ?pub schema:sameAs ?id .
+      FILTER NOT EXISTS { ?rec schema:creativeWorkStatus "Deleted" } ?pub a schema:ScholarlyArticle .""" ;
+  sh:nodeKind sh:IRI ;
+  sh:property [
+    sh:path schema:isPartOf ;
+    sh:or ( [ sh:class schema:Periodical ] [ sh:class schema:Book ] ) ;
+    sh:maxCount 1 ;
+    sh:description """Container. Periodical (journal: name, issn, @id ISSN-L portal IRI; metrics such as the
+      Journal Impact Factor are schema:Observations of a metric provider about its catalogue-local node of the
+      journal, schema:sameAs this IRI, see metric.ttl) for articles,
+      Book (name, isbn) for chapters and conference proceedings. Journal name: schema:isPartOf/schema:name.""" ;
+  ] ;
+  sh:property [
+    sh:path schema:publication ;
+    sh:class schema:PublicationEvent ;
+    sh:description "Conference (name, startDate, endDate, location, superEvent the EventSeries) for conference papers." ;
+  ] ;
+  sh:property [
+    sh:path schema:publisher ;
+    sh:description "Publisher, a Crossref member IRI https://api.crossref.org/members/<id> (or a blank node when Crossref gives no id)." ;
+  ] ;
+  sh:property [
+    sh:path schema:identifier ;
+    sh:description """Other identifiers (WoS, PubMed, PMC, HAL, ISTEX, PANIST, ADS). The DOI is a schema:sameAs of the work.""" ;
+  ] .
+
+scholsh:WorkRefShape
+  a sh:NodeShape ;
+  sh:name "Scholarly work reference" ;
+  sh:description """How a library node names its work: an IRI the work carries as schema:sameAs (a DOI, an OpenAlex,
+    OpenAIRE or Semantic Scholar IRI, or the IRI of the work). A library node is the node whose record is in the
+    catalogue its own record id names (identifier propertyID), whatever IRI the library gave it; that node is not a
+    work reference. The SPARQL constraint writes full IRIs, so it needs no sh:prefixes.""" ;
+  sh:nodeKind sh:IRI ;
+  sh:sparql [
+    sh:message "A library node names its work by an identifier IRI of the work (DOI, OpenAlex, OpenAIRE, Semantic Scholar or the work IRI), the id of a library record is the identifier of a library node." ;
+    sh:select """SELECT $this WHERE {
+        $this <http://schema.org/identifier> ?id .
+        ?id <http://schema.org/propertyID> ?cat .
+        ?rec <http://schema.org/mainEntity> $this ;
+             <http://schema.org/includedInDataCatalog> ?cat .
+      }""" ;
+  ] ;
+  sh:message "A library node names its work by an identifier IRI of the work (DOI, OpenAlex, OpenAIRE, Semantic Scholar or the work IRI)." .
+
+scholsh:LibraryNodeShape
+  a sh:NodeShape ;
+  sh:name "Library record of a scholarly work" ;
+  sh:description """A library node (openfacilitysh:LibraryStatementShape) whose work is a scholarly work: schema:sameAs its
+    DOI, else another IRI of the work (OpenAlex, OpenAIRE, Semantic Scholar, the work IRI). No target: the facility layer sends its library nodes
+    here, next to openfacilitysh:LibraryStatementShape.""" ;
+  sh:property [
+    sh:path schema:sameAs ;
+    sh:node scholsh:WorkRefShape ;
+    sh:message "A library node has exactly one schema:sameAs, the work reference (DOI, OpenAlex, OpenAIRE, Semantic Scholar or work IRI)." ;
+  ] .
+
+scholsh:PeriodicalShape
+  a sh:NodeShape ;
+  sh:targetClass schema:Periodical ;
+  sh:name "Journal" ;
+  sh:description "Journal of an article (schema:isPartOf). @id = ISSN-L portal IRI when known." ;
+  sh:property [
+    sh:path schema:name ;
+  ] ;
+  sh:property [
+    sh:path schema:issn ;
+  ] .

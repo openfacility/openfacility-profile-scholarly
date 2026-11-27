@@ -1,0 +1,8 @@
+{
+  "id": "scholarly",
+  "name": "Scholarly",
+  "iri": "https://w3id.org/fifi/profile/scholarly",
+  "role": "profile",
+  "profiles": [],
+  "multi_types": [["ScholarlyArticle", "Chapter"]]
+}

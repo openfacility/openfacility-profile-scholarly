@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DataCatalog",
+      "@id": "https://example.org/metrics/CITATIONS-CATALOG",
+      "additionalType": [
+        {"@id": "http://www.wikidata.org/entity/Q17004438"}
+      ],
+      "name": "Citation index",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "publisher": [
+        {"@type": "Organization", "@id": "https://ror.org/00wb4mk85", "name": "OpenCitations"}
+      ]
+    },
+    {
+      "@id": "https://example.org/metrics/WORK-doi:10.0000/example-article-0001",
+      "sameAs": {"@id": "https://doi.org/10.0000/example-article-0001"}
+    },
+    {
+      "@id": "https://example.org/metrics/WORK-doi:10.0000/example-article-0001/record",
+      "@type": "Dataset",
+      "includedInDataCatalog": {"@id": "https://example.org/metrics/CITATIONS-CATALOG"},
+      "dateModified": "2026-10-01",
+      "mainEntity": {"@id": "https://example.org/metrics/WORK-doi:10.0000/example-article-0001"}
+    },
+    {
+      "@id": "https://example.org/metrics/WORK-doi:10.0000/example-article-0001#citations-2025",
+      "@type": "Observation",
+      "name": "Citation count",
+      "value": 12,
+      "observationPeriod": "2025",
+      "observationDate": "2026-10-01",
+      "observationAbout": {"@id": "https://example.org/metrics/WORK-doi:10.0000/example-article-0001"}
+    },
+    {
+      "@id": "https://example.org/metrics/WORK-doi:10.0000/example-article-0001#citations-2026",
+      "@type": "Observation",
+      "name": "Citation count",
+      "value": 7,
+      "observationPeriod": "2026",
+      "observationDate": "2026-10-01",
+      "observationAbout": {"@id": "https://example.org/metrics/WORK-doi:10.0000/example-article-0001"}
+    }
+  ]
+}
